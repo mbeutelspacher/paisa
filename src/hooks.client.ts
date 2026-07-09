@@ -32,7 +32,7 @@ import updateLocale from "dayjs/plugin/updateLocale";
 dayjs.extend(updateLocale);
 
 import * as pdfjs from "pdfjs-dist";
-import pdfjsWorkerUrl from "pdfjs-dist/build/pdf.worker.js?url";
+import pdfjsWorkerUrl from "pdfjs-dist/build/pdf.worker.mjs?url";
 
 if (pdfjs.GlobalWorkerOptions) {
   pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorkerUrl;
@@ -43,7 +43,7 @@ import helpers from "$lib/template_helpers";
 import * as toast from "bulma-toast";
 import _ from "lodash";
 
-import "@formatjs/intl-numberformat/polyfill";
+import "@formatjs/intl-numberformat/polyfill.js";
 import "@formatjs/intl-numberformat/locale-data/en";
 
 Handlebars.registerHelper(

@@ -2,14 +2,14 @@
 
 pkgs.mkShell {
   nativeBuildInputs = [
-    pkgs.go_1_24
+    pkgs.go_1_25
     pkgs.gotools
     pkgs.gopls
     pkgs.sqlite
     pkgs.nodejs_22
     pkgs.libuuid
     pkgs.bun
-    pkgs.node2nix
+    # pkgs.node2nix  # removed in nixpkgs; use older nixpkgs or npins to regenerate flake/
     # pkgs.pkgsCross.mingwW64.buildPackages.gcc
 
     pkgs.python312Packages.mkdocs-material

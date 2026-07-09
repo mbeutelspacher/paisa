@@ -11,7 +11,8 @@ const config = {
     nodePolyfills({
       globals: {
         Buffer: true
-      }
+      },
+      exclude: ["module"]
     })
   ],
   server: {
