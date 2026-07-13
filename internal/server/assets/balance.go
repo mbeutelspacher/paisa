@@ -31,6 +31,10 @@ func GetCheckingBalance(db *gorm.DB) gin.H {
 	return doGetBalance(db, "Assets:Checking:%", false)
 }
 
+func GetGuthabenBalance(db *gorm.DB) gin.H {
+	return doGetBalance(db, "Assets:Guthaben:%", false)
+}
+
 func GetBalance(db *gorm.DB) gin.H {
 	return doGetBalance(db, "Assets:%", true)
 }

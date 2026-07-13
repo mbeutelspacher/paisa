@@ -51,6 +51,7 @@
   let selectedExpenses: Posting[] = [];
   let isEmpty = false;
   let checkingBalances: Record<string, AssetBreakdown> = {};
+  let guthabenBalances: Record<string, AssetBreakdown> = {};
 
   $: if (renderer) {
     selectedExpenses = expenses[month] || [];
@@ -72,6 +73,7 @@
       transactionSequences,
       networth: { networth, xirr },
       checkingBalances: { asset_breakdowns: checkingBalances },
+      guthabenBalances: { asset_breakdowns: guthabenBalances },
       transactions
     } = await ajax("/api/dashboard"));
 
@@ -207,6 +209,28 @@
                 <div class="content">
                   <UntypedMasonryGrid gap={10} maxStretchColumnSize={400} align="stretch">
                     {#each _.values(checkingBalances).filter((ab) => ab.marketAmount !== 0) as assetBreakdown}
+                      <div class="is-flex-grow-1">
+                        <BalanceCard {assetBreakdown} />
+                      </div>
+                    {/each}
+                  </UntypedMasonryGrid>
+                </div>
+              </div>
+            </article>
+          </div>
+        {/if}
+
+        {#if _.values(guthabenBalances).some((ab) => ab.marketAmount !== 0)}
+          <div class="tile is-parent">
+            <article class="tile is-child">
+              <div class="content">
+                <p class="subtitle">
+                  <a class="secondary-link has-text-grey" href="/assets/balance">Guthaben Balance</a
+                  >
+                </p>
+                <div class="content">
+                  <UntypedMasonryGrid gap={10} maxStretchColumnSize={400} align="stretch">
+                    {#each _.values(guthabenBalances).filter((ab) => ab.marketAmount !== 0) as assetBreakdown}
                       <div class="is-flex-grow-1">
                         <BalanceCard {assetBreakdown} />
                       </div>
