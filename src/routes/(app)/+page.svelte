@@ -206,7 +206,7 @@
                 </p>
                 <div class="content">
                   <UntypedMasonryGrid gap={10} maxStretchColumnSize={400} align="stretch">
-                    {#each _.values(checkingBalances) as assetBreakdown}
+                    {#each _.values(checkingBalances).filter((ab) => ab.marketAmount !== 0) as assetBreakdown}
                       <div class="is-flex-grow-1">
                         <BalanceCard {assetBreakdown} />
                       </div>
